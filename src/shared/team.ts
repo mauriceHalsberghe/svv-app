@@ -1,10 +1,16 @@
-import { animals, colors, objects, type AnimalOption, type ColorOption, type ObjectOption } from './Avatar/avatarOptions'
+import {
+  animals,
+  appearanceForAvatar,
+  colors,
+  objects,
+  type AvatarAppearance,
+  type AvatarIds,
+} from './Avatar/avatarOptions'
 
 export interface Team {
   id: string // e.g. "purple-mouse-hat"
-  color: ColorOption
-  animal: AnimalOption
-  object: ObjectOption
+  avatar: AvatarIds // language-independent ids
+  appearance: AvatarAppearance // hex color + svg file names, ready for <Avatar />
   label: string // Dutch display text, e.g. "paars muis met hoed"
 }
 
@@ -19,12 +25,13 @@ export function parseTeam(id: string | null): Team | null {
   const object = objects.find((o) => o.id === objectId)
   if (!color || !animal || !object) return null
 
+  const avatar: AvatarIds = { color: color.id, animal: animal.id, object: object.id }
+
   return {
     id: `${color.id}-${animal.id}-${object.id}`,
-    color,
-    animal,
-    object,
+    avatar,
+    appearance: appearanceForAvatar(avatar),
     // Same format as the box: "<color> <animal> met <item>", lowercase
-    label: `${color.label} ${animal.label} met ${object.label}`.toLowerCase(),
+    label: `${color.name} ${animal.name} met ${object.name}`.toLowerCase(),
   }
 }

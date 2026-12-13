@@ -16,8 +16,6 @@ export function StepPage({ step }: { step: Step }) {
   const distance = position ? Math.round(distanceMeters(position, step.target)) : null
   const arrived = distance !== null && distance <= step.target.radiusM
   
-
-  console.log(team?.color);
   
   return (
     <main className="page step">
@@ -25,11 +23,11 @@ export function StepPage({ step }: { step: Step }) {
         {team ? (
           <>
             <div className="step-avatar">
-              <Avatar color={team.color.value} animal={team.animal.value} object={team.object.value} />
+              <Avatar {...team.appearance} />
             </div>
             <div>
               <small>{ui.team.label}</small>
-              <strong>{team.color.name} {team.animal.name} {team.object.name}</strong>
+              <strong>{team.label}</strong>
             </div>
           </>
         ) : (
