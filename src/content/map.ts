@@ -1,0 +1,16 @@
+// The map is a flat image that covers exactly the area between these corners.
+// PLACEHOLDER: bounds are rough, replace them with the real corners of your map image.
+// When you have the image: put it in public/assets/maps/ and set `image` below.
+
+export interface MapBounds {
+  north: number
+  south: number
+  east: number
+  west: number
+}
+
+export const areaMap: { image: string | null; bounds: MapBounds; aspectRatio: string } = {
+  image: null, // e.g. '/assets/maps/meersen.png'
+  bounds: { north: 51.046, south: 51.034, east: 3.782, west: 3.764 },
+  aspectRatio: '4 / 3', // width / height of the image
+}

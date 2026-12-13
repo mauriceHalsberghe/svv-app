@@ -1,0 +1,31 @@
+/* Wireframe styling only. */
+.step-team {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #000;
+}
+
+.step-team small,
+.step-team strong {
+  display: block;
+}
+
+.step-avatar {
+  width: 6rem;
+}
+
+.step-avatar .avatar {
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+}
+
+.step-location button {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  border: 2px solid #000;
+  background: #fff;
+}
