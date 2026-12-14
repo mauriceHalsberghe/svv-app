@@ -17,7 +17,8 @@ export const ui = {
     outside: 'Je bent buiten de kaart.',
     targetLabel: 'Doel',
     youLabel: 'Jij',
-  },
+    recenter: 'Naar mijn locatie',
+},
   location: {
     start: 'Zet locatie aan',
     requesting: 'Even geduld, we zoeken jullie locatie…',

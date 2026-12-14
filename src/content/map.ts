@@ -14,3 +14,9 @@ export const areaMap: { image: string | null; bounds: MapBounds; aspectRatio: st
   bounds: { north: 51.046, south: 51.034, east: 3.782, west: 3.764 },
   aspectRatio: '4 / 3', // width / height of the image
 }
+
+export const mapConfig = {
+  tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  maxZoom: 19,
+}

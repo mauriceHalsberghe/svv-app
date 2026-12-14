@@ -38,7 +38,7 @@ export function StepPage({ step }: { step: Step }) {
       <h1>{step.title}</h1>
       <p>{step.instruction}</p>
 
-      <MapView user={position} target={step.target} />
+      <MapView user={position} target={step.target} route={step.route} />
 
       <section className="step-location">
         {(status === 'idle' || status === 'denied') && (
