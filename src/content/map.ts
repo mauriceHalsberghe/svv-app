@@ -18,5 +18,7 @@ export const areaMap: { image: string | null; bounds: MapBounds; aspectRatio: st
 export const mapConfig = {
   tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  maxZoom: 19,
+  maxNativeZoom: 20, // last zoom the provider really has (16 for Watercolor)
+  maxZoom: 21,       // how far the map may zoom, stretching the 19 tiles
+  minZoom: 19,
 }

@@ -20,7 +20,7 @@ export const steps: Step[] = [
     slug: 'cables',
     title: 'De vogelbeelden',
     instruction: 'Wandel naar de vogelbeelden in het bos en kijk goed naar de kleuren. Kom daarna terug naar het vogelhuisje.',
-    target: { lat: 51.0405, lng: 3.7705, radiusM: 25 },
+    target: { lat: 51.040165801073634, lng: 3.784739705239659, radiusM: 25 },
     route: [
         [51.03962287333521, 3.788172930745512], // start: the birdhouse
         [51.03981532572288, 3.7876500200292798],
@@ -35,7 +35,7 @@ export const steps: Step[] = [
     slug: 'birdhouses',
     title: 'De vogelhuisjes',
     instruction: 'Zoek alle vogelhuisjes en tel ze. Kom daarna terug naar het vogelhuisje.',
-    target: { lat: 51.0415, lng: 3.7745, radiusM: 25 },
+    target: { lat: 51.03876118020976, lng: 3.7872547199809463, radiusM: 25 },
     route: [
         [51.03962287333521, 3.788172930745512], // start: the birdhouse
         [51.03933078668685, 3.7879215583457904],
@@ -50,7 +50,7 @@ export const steps: Step[] = [
     slug: 'hill',
     title: 'De heuvel',
     instruction: 'Ga naar de heuvel en doe een vogeldans, een vogelschreeuw of een vogelvlucht. Kom daarna terug naar het vogelhuisje.',
-    target: { lat: 51.0385, lng: 3.7765, radiusM: 25 },
+    target: { lat: 51.038844172294404, lng: 3.7884238833458643, radiusM: 25 },
     route: [
         [51.03962287333521, 3.788172930745512], // start: the birdhouse
         [51.03935043722514, 3.7879430936662986],

@@ -25,23 +25,33 @@ function FitToPoints({ points }: { points: LatLngTuple[] }) {
 }
 
 export function MapView({ user, target, route }: MapViewProps) {
-  const [map, setMap] = useState<LeafletMap | null>(null)
+    const [map, setMap] = useState<LeafletMap | null>(null)
 
   // Stable array, so the map only fits once and not on every GPS update.
-  const points = useMemo<LatLngTuple[]>(() => [...route, [target.lat, target.lng]], [route, target])
+    const points = useMemo<LatLngTuple[]>(() => [...route, [target.lat, target.lng]], [route, target])
+    const bounds = useMemo(() => latLngBounds(points).pad(1), [points])
 
   return (
     <div className="map">
       <div className="map-canvas">
         <MapContainer
-          ref={setMap}
-          className="map-leaflet"
-          center={[target.lat, target.lng]}
-          zoom={16}
-          maxZoom={mapConfig.maxZoom}
-          scrollWheelZoom={false}
+        ref={setMap}
+        className="map-leaflet"
+        center={[target.lat, target.lng]}
+        zoom={16}
+        minZoom={mapConfig.minZoom}
+        maxZoom={mapConfig.maxZoom}
+        maxBounds={bounds}
+        maxBoundsViscosity={1}
+        scrollWheelZoom={false}
         >
-          <TileLayer url={mapConfig.tileUrl} attribution={mapConfig.attribution} maxZoom={mapConfig.maxZoom} />
+          <TileLayer
+            url={mapConfig.tileUrl}
+            attribution={mapConfig.attribution}
+            maxNativeZoom={mapConfig.maxNativeZoom}
+            maxZoom={mapConfig.maxZoom}
+            />
+            
           <FitToPoints points={points} />
 
           <Polyline positions={route} pathOptions={{ color: '#000', weight: 4, dashArray: '8 8' }} />
