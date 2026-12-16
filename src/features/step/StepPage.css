@@ -10,8 +10,8 @@
 .step-team {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  padding-bottom: 10px;
   border-bottom: 3px solid var(--green-grass);
 }
 
@@ -20,7 +20,7 @@
 }
 
 .step-avatar {
-  width: 3rem;
+  width: 3.5rem;
   flex-shrink: 0;
 }
 
@@ -31,7 +31,7 @@
 }
 
 .step-team h1 {
-  font-size: 1.5rem;
+  font-size: 1.7rem;
 }
 
 /* Intro: medium size, deep green, like the signs. */
@@ -64,7 +64,7 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--white);
-  background: var(--green-badge);
+  background: var(--orange);
   border: 3px solid var(--white);
   border-radius: 999px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
@@ -83,4 +83,5 @@
   background: var(--white);
   border: 3px solid var(--green-badge);
   border-radius: 999px;
+  text-align: center;
 }

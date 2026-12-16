@@ -30,10 +30,10 @@ export function StepPage({ step }: { step: Step }) {
       <header className="step-team">
         {team ? (
           <>
+            <h1>{step.title}</h1>
             <div className="step-avatar">
               <Avatar {...team.appearance} />
             </div>
-            <h1>{step.title}</h1>
           </>
         ) : (
           <p>{ui.team.invalid}</p>
