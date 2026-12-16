@@ -34,7 +34,7 @@ export const steps: Step[] = [
   {
     slug: 'birdhouses',
     title: 'De vogelhuisjes',
-    instruction: 'Zoek alle vogelhuisjes en tel ze. Kom daarna terug naar het vogelhuisje.',
+    instruction: 'Ga naar de vogelhuisjes, tel ze en onthoud ze goed. Vergeet er geen! Kom dan terug naar het vogelhuisje.',
     target: { lat: 51.03876118020976, lng: 3.7872547199809463, radiusM: 25 },
     route: [
         [51.03962287333521, 3.788172930745512], // start: the birdhouse

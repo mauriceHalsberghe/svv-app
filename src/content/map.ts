@@ -16,9 +16,25 @@ export const areaMap: { image: string | null; bounds: MapBounds; aspectRatio: st
 }
 
 export const mapConfig = {
-  tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  maxNativeZoom: 20, // last zoom the provider really has (16 for Watercolor)
+  // Map style. Free, no API key needed (fair use: fine for a school project).
+  // Swap tileUrl + attribution for another one from this list:
+  //   OSM France HOT (soft colours, current):
+  //     'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png'
+  //     '&copy; OpenStreetMap &copy; OSM France'
+  //   OpenStreetMap standard (the old style):
+  //     'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+  //     '&copy; OpenStreetMap'
+  //   OpenStreetMap German style (calmer colours):
+  //     'https://tile.openstreetmap.de/{z}/{x}/{y}.png'
+  //     '&copy; OpenStreetMap'
+  //   CyclOSM (paths stand out):
+  //     'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png'
+  //     '&copy; OpenStreetMap &copy; CyclOSM'
+  // CARTO and Stadia now need an API key, so they are not in this list.
+  tileUrl: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',
+  // Required by the map licences: keep the credit visible (it is styled small in MapView.css).
+  attribution: '&copy; OpenStreetMap &copy; OSM France',
+  maxNativeZoom: 20, // last zoom the provider really has
   maxZoom: 21,       // how far the map may zoom, stretching the 19 tiles
   minZoom: 15,      // how far you may zoom out
   limitBounds: false, // TESTING: false lets you pan anywhere. Set to true for the real walk.

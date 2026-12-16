@@ -38,6 +38,15 @@ const finishIcon = divIcon({
   iconAnchor: [9, 40],
 })
 
+/** Drops the "Leaflet" link and flag from the credits; only the map credits stay. */
+function HideLeafletPrefix() {
+  const map = useMap()
+  useEffect(() => {
+    map.attributionControl.setPrefix(false)
+  }, [map])
+  return null
+}
+
 /** Zooms to the route once. It does not follow the user, so panning around stays possible. */
 function FitToPoints({ points }: { points: LatLngTuple[] }) {
   const map = useMap()
@@ -77,6 +86,7 @@ export function MapView({ user, target, route, overlay, locked = false }: MapVie
           maxZoom={mapConfig.maxZoom}
         />
 
+        <HideLeafletPrefix />
         <FitToPoints points={points} />
 
         <Polyline positions={route} pathOptions={{ color: '#000', weight: 4, dashArray: '8 8' }} />
