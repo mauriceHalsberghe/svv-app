@@ -18,8 +18,8 @@ export interface Step {
 export const steps: Step[] = [
   {
     slug: 'cables',
-    title: 'De vogelbeelden',
-    instruction: 'Wandel naar de vogelbeelden in het bos en kijk goed naar de kleuren. Kom daarna terug naar het vogelhuisje.',
+    title: 'De vogelbeeldjes',
+    instruction: 'Wandel naar de vogelbeelden in het bos. Elke vogel hoort bij een maand en heeft een snavel in een andere kleur. Onthoud welke kleur bij welke maand hoort en kom dan terug naar het vogelhuisje.',
     target: { lat: 51.040165801073634, lng: 3.784739705239659, radiusM: 25 },
     route: [
         [51.03962287333521, 3.788172930745512], // start: the birdhouse

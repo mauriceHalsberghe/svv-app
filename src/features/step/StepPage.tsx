@@ -15,8 +15,16 @@ export function StepPage({ step }: { step: Step }) {
 
   const distance = position ? Math.round(distanceMeters(position, step.target)) : null
   const arrived = distance !== null && distance <= step.target.radiusM
-  
-  
+
+  const overlay =
+    status === 'idle' || status === 'denied' ? (
+      <button type="button" className="step-start" onClick={start}>
+        {ui.location.start}
+      </button>
+    ) : status === 'requesting' ? (
+      <p className="step-requesting">{ui.location.requesting}</p>
+    ) : null
+
   return (
     <main className="page step">
       <header className="step-team">
@@ -25,36 +33,32 @@ export function StepPage({ step }: { step: Step }) {
             <div className="step-avatar">
               <Avatar {...team.appearance} />
             </div>
-            <div>
-              <small>{ui.team.label}</small>
-              <strong>{team.label}</strong>
-            </div>
+            <h1>{step.title}</h1>
           </>
         ) : (
           <p>{ui.team.invalid}</p>
         )}
       </header>
 
-      <h1>{step.title}</h1>
-      <p>{step.instruction}</p>
+      <div className="step-intro">
+        <p>{step.instruction}</p>
+      </div>
 
-      <MapView user={position} target={step.target} route={step.route} />
+      <MapView
+        user={position}
+        target={step.target}
+        route={step.route}
+        overlay={overlay}
+        locked={overlay !== null}
+      />
 
       <section className="step-location">
-        {(status === 'idle' || status === 'denied') && (
-          <button type="button" onClick={start}>
-            {ui.location.start}
-          </button>
-        )}
-        {status === 'requesting' && <p>{ui.location.requesting}</p>}
         {status === 'denied' && <p>{ui.location.denied}</p>}
         {status === 'unavailable' && <p>{ui.location.unavailable}</p>}
         {status === 'error' && <p>{ui.location.error}</p>}
         {position && distance !== null && (
           <p>
             <strong>{arrived ? ui.location.arrived : ui.location.distance(distance)}</strong>
-            <br />
-            <small>{ui.location.accuracy(Math.round(position.accuracy))}</small>
           </p>
         )}
       </section>

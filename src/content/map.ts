@@ -20,5 +20,7 @@ export const mapConfig = {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   maxNativeZoom: 20, // last zoom the provider really has (16 for Watercolor)
   maxZoom: 21,       // how far the map may zoom, stretching the 19 tiles
-  minZoom: 19,
+  minZoom: 15,      // how far you may zoom out
+  limitBounds: false, // TESTING: false lets you pan anywhere. Set to true for the real walk.
+  boundsPadding: 4, // how far you may pan away from the route, in route-sizes
 }

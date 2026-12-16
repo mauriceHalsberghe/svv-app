@@ -9,7 +9,6 @@ export const ui = {
     body: 'Scan de QR-code op het vogelhuisje opnieuw.',
   },
   team: {
-    label: 'Jullie team',
     invalid: 'We herkennen jullie team niet. Scan de QR-code op het vogelhuisje opnieuw.',
   },
   map: {
@@ -18,7 +17,8 @@ export const ui = {
     targetLabel: 'Doel',
     youLabel: 'Jij',
     recenter: 'Naar mijn locatie',
-},
+    toTarget: 'Naar het doel',
+  },
   location: {
     start: 'Zet locatie aan',
     requesting: 'Even geduld, we zoeken jullie locatie…',
@@ -27,6 +27,5 @@ export const ui = {
     error: 'We kunnen jullie locatie nu niet vinden. We blijven proberen.',
     distance: (meters: number) => `Nog ongeveer ${meters} m`,
     arrived: 'Jullie zijn er!',
-    accuracy: (meters: number) => `Nauwkeurigheid: ±${meters} m`,
   },
 } as const
