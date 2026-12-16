@@ -1,14 +1,41 @@
-/* Wireframe / low fidelity on purpose. */
+/* Styled after the Gentbrugse Meersen signs: white base, deep green headings,
+   orange only for "you are here". Keep the colours in step with src/shared/theme.ts. */
+:root {
+  --green-deep: #0e6b4f;
+  --green-badge: #3a9a4a;
+  --green-grass: #a9c79a;
+  --orange: #f76c02;
+  --white: #fff;
+  --black: #111;
+
+  --font: 'Poppins', system-ui, sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.4;
-  color: #000;
-  background: #fff;
+  font-family: var(--font);
+  font-size: 1.0625rem; /* a bit larger than default: easier for kids to read */
+  line-height: 1.5;
+  color: var(--black);
+  background: var(--white);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1 {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--green-deep);
+}
+
+button {
+  font-family: inherit;
 }
 
 .page {

@@ -5,6 +5,7 @@ import 'leaflet/dist/leaflet.css'
 import { mapConfig } from '../../content/map'
 import { ui } from '../../content/ui.nl'
 import type { LatLng } from '../../shared/geo'
+import { colors } from '../../shared/theme'
 import type { GeoPosition } from './useGeolocation'
 import './MapView.css'
 
@@ -22,12 +23,12 @@ interface MapViewProps {
 // The white outline makes it stand out on the map.
 const finishSvg = (size: number) => `
   <svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">
-    <g stroke="#fff" stroke-width="3" stroke-linejoin="round">
+    <g stroke="${colors.white}" stroke-width="3" stroke-linejoin="round">
       <path d="M5 2v20"/>
-      <path d="M6 3h14l-3 5 3 5H6z" fill="#fff"/>
+      <path d="M6 3h14l-3 5 3 5H6z" fill="${colors.white}"/>
     </g>
-    <path d="M5 2v20" stroke="#000" stroke-width="2"/>
-    <path d="M6 3h14l-3 5 3 5H6z" fill="#000"/>
+    <path d="M5 2v20" stroke="${colors.greenDeep}" stroke-width="2"/>
+    <path d="M6 3h14l-3 5 3 5H6z" fill="${colors.greenDeep}"/>
   </svg>`
 
 // Anchored at the foot of the pole, which stands on the target.
@@ -89,7 +90,7 @@ export function MapView({ user, target, route, overlay, locked = false }: MapVie
         <HideLeafletPrefix />
         <FitToPoints points={points} />
 
-        <Polyline positions={route} pathOptions={{ color: '#000', weight: 4, dashArray: '8 8' }} />
+        <Polyline positions={route} pathOptions={{ color: colors.orange, weight: 5, dashArray: '10 8', lineCap: 'round' }} />
 
         <Marker position={[target.lat, target.lng]} icon={finishIcon} title={ui.map.targetLabel} />
 
@@ -98,12 +99,12 @@ export function MapView({ user, target, route, overlay, locked = false }: MapVie
             <Circle
               center={[user.lat, user.lng]}
               radius={user.accuracy}
-              pathOptions={{ color: '#000', weight: 1, fillColor: '#000', fillOpacity: 0.1 }}
+              pathOptions={{ color: colors.orange, weight: 1, fillColor: colors.orange, fillOpacity: 0.12 }}
             />
             <CircleMarker
               center={[user.lat, user.lng]}
-              radius={8}
-              pathOptions={{ color: '#fff', weight: 2, fillColor: '#000', fillOpacity: 1 }}
+              radius={9}
+              pathOptions={{ color: colors.white, weight: 3, fillColor: colors.orange, fillOpacity: 1 }}
             />
           </>
         )}

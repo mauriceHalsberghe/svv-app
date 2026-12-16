@@ -3,7 +3,9 @@
   position: relative;
   flex: 1;
   min-height: 320px;
-  border: 2px solid #000;
+  overflow: hidden;
+  border: 3px solid var(--green-deep);
+  border-radius: 12px;
 }
 
 /* Absolute instead of height: 100%, which Safari does not resolve inside flex items. */
@@ -38,11 +40,11 @@
   width: 40px;
   height: 40px;
   padding: 0;
-  color: #000;
-  background: #fff;
-  border: 2px solid #000;
-  border-radius: 4px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  color: var(--green-deep);
+  background: var(--white);
+  border: 2px solid var(--green-deep);
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
   cursor: pointer;
 }
 
@@ -51,7 +53,7 @@
 }
 
 .map-control:active {
-  background: #eee;
+  background: var(--green-grass);
 }
 
 /* Centered on the map, e.g. the "turn on location" button. */
@@ -81,4 +83,15 @@
   font-size: 9px;
   color: #777;
   background: rgba(255, 255, 255, 0.6);
+}
+
+/* Leaflet's +/- zoom buttons, in the same style as the icon buttons. */
+.map .leaflet-bar {
+  border: 2px solid var(--green-deep);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.map .leaflet-bar a {
+  color: var(--green-deep);
 }
