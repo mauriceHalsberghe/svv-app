@@ -49,7 +49,7 @@ export const steps: Step[] = [
   {
     slug: 'hill',
     title: 'De heuvel',
-    instruction: 'Ga naar de heuvel en doe een vogeldans, een vogelschreeuw of een vogelvlucht. Kom daarna terug naar het vogelhuisje.',
+    instruction: 'Ga naar de heuvel en doe een kievit na, door Kie-Wiet Kie-Wiet te roepen. Kom daarna terug naar het vogelhuisje.',
     target: { lat: 51.038844172294404, lng: 3.7884238833458643, radiusM: 25 },
     route: [
         [51.03962287333521, 3.788172930745512], // start: the birdhouse
